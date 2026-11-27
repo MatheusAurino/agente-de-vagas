@@ -1,0 +1,86 @@
+# Copie para config.yaml e ajuste.
+
+perfil: perfil.md              # quem você é (a IA usa pra dar nota e preencher formulários)
+respostas: respostas.yaml      # respostas fixas pras perguntas comuns
+aprendizados: aprendizados.yaml  # lições tiradas dos seus resultados (editável)
+curriculo_pdf: curriculo.pdf   # anexado quando o formulário pede currículo
+banco: dados/vagas.db
+pasta_perfil_navegador: dados/navegador
+
+llm:
+  provedor: gemini                       # gemini (grátis) | groq (grátis) | ollama (local) | anthropic (pago)
+  modelo_triagem: gemini-3.5-flash-lite  # roda em todas as vagas
+  modelo_respostas: gemini-3.5-flash     # texto das respostas abertas (se não existir, cai no de triagem)
+  # Groq:   provedor: groq,   modelos: llama-3.3-70b-versatile
+  # Ollama: provedor: ollama, modelos: qwen2.5:7b   (roda no seu PC, sem internet nem limite)
+  # intervalo_segundos: 6.5              # pausa entre chamadas (limite por minuto do plano grátis)
+
+busca:
+  termos:
+    - estágio desenvolvimento de software
+    - estágio desenvolvedor
+    - estágio programação
+    - estágio PHP
+    - estágio Java
+    - estágio front-end
+    - estágio back-end
+    - estágio full stack
+  local: Brasil
+  remoto_ok: true
+  so_remoto: true         # só vagas remotas (Gupy e LinkedIn filtram; nos outros sites a IA dá nota baixa pra presencial)
+  dias: 7                 # só vagas publicadas nos últimos N dias (LinkedIn)
+  max_por_termo: 30
+  nota_minima: 65         # abaixo disso não aparece no `revisar` (use --todas)
+  nota_descarte: 40       # abaixo disso a vaga é descartada (some da lista)
+  so_estagio: true        # só manda pra IA vaga com estágio/intern/trainee no título
+  titulo_de_estagio: [estag, intern, internship, trainee, aprendiz]
+  # só manda pra IA vaga cujo título tenha um destes (economiza cota). [] = manda todas
+  titulo_precisa_ter: [desenvolv, program, software, ti, t.i., tecnologia, informatica, sistemas,
+                       dev, developer, dados, data, front, back, full stack, fullstack, web, java,
+                       php, python, react, laravel, qa, teste, engenharia de software, computacao, it]
+  excluir_titulo: [sênior, senior, pleno, especialista, coordenador, gerente, lead, tech lead, vendedor]
+
+navegador:
+  headless: false         # Indeed/CIEE bloqueiam navegador invisível; deixe false
+  canal: chrome           # usa seu Chrome instalado; apague a linha pra usar o Chromium do Playwright
+  pausa_segundos: [2, 5]  # espera aleatória entre páginas (evita bloqueio)
+
+candidatura:
+  clicar_automatico: true # ao abrir a vaga, já tenta clicar em "Candidatar-se"
+
+login_urls:
+  - https://www.linkedin.com/login
+  - https://portal.gupy.io/        # clique em "Entrar"
+
+fontes:
+  gupy:
+    ativo: true
+    estados: []             # vazio = Brasil todo; ex.: [Paraná, PR] pra presenciais no PR (se so_remoto: false)
+    tipos: [internship]     # só estágio; [] = todos os tipos
+    max_dias: 90            # ignora vagas publicadas há mais de N dias (bancos de talentos antigos)
+  linkedin:
+    ativo: true
+    local: Brazil           # em inglês: "Brasil" o LinkedIn às vezes não reconhece
+    so_brasil: true         # descarta vagas de fora do Brasil antes da IA (economiza cota)
+    nivel: "1"              # 1=estágio, 2=assistente/júnior (ex.: "1,2")
+    modalidade: "2"         # 2=remoto | 1=presencial, 3=híbrido (ex.: "2,3") | "" = todas
+
+  # Sites lidos pelo navegador. Sem `padrao_link`, a IA escolhe quais links da página são vagas.
+  # Se uma URL não funcionar: faça a busca no site, copie a URL da página de resultados e cole aqui
+  # (troque o termo por {termo} e a cidade por {local}).
+  genericas:
+    - nome: indeed
+      url: "https://br.indeed.com/jobs?q={termo}&l=remoto&fromage=7&sort=date"
+      padrao_link: "jk="
+      id_regex: "jk=([0-9a-f]+)"
+      url_vaga: "https://br.indeed.com/viewjob?jk={id}"
+    - nome: infojobs
+      url: "https://www.infojobs.com.br/empregos.aspx?palabra={termo}"
+      padrao_link: "/vaga-de-"
+      id_regex: "__(\\d+)\\.aspx"
+    - nome: ciee                 # precisa estar logado (comando `login`)
+      url: "https://portal.ciee.org.br/quero-uma-vaga/"
+      por_termo: false
+    - nome: nube                 # precisa estar logado (comando `login`)
+      url: "https://www.nube.com.br/candidato/vagas"
+      por_termo: false

@@ -1,0 +1,10 @@
+# Lições que o agente aprendeu com seus resultados. Pode editar ou apagar à vontade.
+# Elas entram no assistente de tela, no dossiê das empresas e na nota das vagas.
+# Exemplo de lição (o agente escreve sozinho quando você registra um resultado no assistente):
+# - data: '2026-11-19'
+#   empresa: Empresa X
+#   etapa: fit cultural (Gupy)
+#   resultado: 61/100
+#   licao: Em consultorias focadas em resultado, colocar Resultado em 2º no fit cultural.
+#   vale_para: empresas parecidas
+[]

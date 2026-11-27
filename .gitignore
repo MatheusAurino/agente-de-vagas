@@ -1,0 +1,6 @@
+.env
+config.yaml
+dados/
+curriculo.pdf
+__pycache__/
+.venv/

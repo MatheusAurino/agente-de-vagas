@@ -1,0 +1,17 @@
+# Respostas fixas pra perguntas que aparecem em quase todo formulário.
+# A IA usa estas antes de tentar responder sozinha. Deixe vazio o que não quiser informar.
+
+pretensao_salarial_estagio: "PREENCHER (ex.: bolsa de mercado / R$ 1.500)"
+disponibilidade_inicio: imediata
+carga_horaria: PREENCHER (ex.: até 6h/dia, à tarde)
+possui_cnh: PREENCHER
+possui_veiculo: PREENCHER
+disponibilidade_para_viagens: PREENCHER
+disponibilidade_para_mudanca: PREENCHER
+nivel_ingles: PREENCHER (básico / intermediário / avançado)
+pessoa_com_deficiencia: PREENCHER
+como_soube_da_vaga: LinkedIn / site de vagas
+esta_empregado_atualmente: PREENCHER
+matriculado_em_curso_superior: PREENCHER
+semestre_atual: PREENCHER
+previsao_formatura: PREENCHER
